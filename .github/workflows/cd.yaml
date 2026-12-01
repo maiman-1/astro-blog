@@ -13,9 +13,11 @@ jobs:
   verify-and-remove-scripts:
     # Only operate on a staging → master PR
     # Run for all pr into master
+    if: github.base_ref == 'master'
     runs-on: ubuntu-latest
 
     steps:
+      
       - uses: actions/checkout@v4
         with:
           # Check out the PR branch, not GitHub's temporary merge commit
@@ -39,7 +41,7 @@ jobs:
           git push
 
   reject-other-source-branches:
-    if: github.head_ref != 'staging' && github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.base_ref == 'master' && github.head_ref != 'staging' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - run: |
