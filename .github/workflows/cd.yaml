@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify-and-remove-scripts:
     # Only operate on a staging → master PR
-    if: github.head_ref == 'staging'
+    # Run for all pr into master
     runs-on: ubuntu-latest
 
     steps:
